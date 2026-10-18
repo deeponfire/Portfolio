@@ -83,7 +83,7 @@ export default function About() {
     {
       id: 3,
       icon: <GithubIcon className="w-6 h-6" />,
-      href: "https://github.com/Firedrago47",
+      href: "https://github.com/deeponfire",
       title: "GitHub",
       action: "link",
     },

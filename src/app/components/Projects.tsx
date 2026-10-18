@@ -21,7 +21,7 @@ const projects: Project[] = [
     title: "CloudGuard - Cloud Security Dashboard",
     description:
       "CloudGuard is a comprehensive cloud security dashboard that provides real-time monitoring, threat detection, and compliance management for cloud infrastructures.",
-    link: "https://github.com/Firedrago47/CloudGuard-back",
+    link: "https://github.com/deeponfire/CloudGuard-back",
     bg: "bg-zinc-900",
     images: ["/images/cloudguard1.png", "/images/cloudguard2.png"],
     accent: "text-emerald-200",
@@ -61,7 +61,7 @@ function getProjectHighlights(title: string) {
 
 export default function Projects() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const githubProfile = "https://github.com/Firedrago47";
+  const githubProfile = "https://github.com/deeponfire";
   const hoverTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearHoverTimeout = () => {
