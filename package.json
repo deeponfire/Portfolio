@@ -9,8 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@emailjs/browser": "^4.4.1",
     "@studio-freight/lenis": "^1.0.42",
+    "@upstash/ratelimit": "^2.2.0",
+    "@upstash/redis": "^1.39.0",
     "framer-motion": "^12.23.15",
     "gsap": "^3.13.0",
     "lucide-react": "^0.544.0",

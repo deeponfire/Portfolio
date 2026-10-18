@@ -73,3 +73,5 @@ Status   : Open to opportunities
 [![Portfolio](https://img.shields.io/badge/Portfolio-333333?style=flat-square&logo=google-chrome&logoColor=6A9FB5)](https://deepanraj.vercel.app)&nbsp;
 
 </div>
+
+---

@@ -1,18 +1,15 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Mail, Send, X } from "lucide-react";
 
 const Contact = () => {
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
   const [status, setStatus] = useState("");
   const [showForm, setShowForm] = useState(false);
-  const formRef = useRef<HTMLFormElement>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { name, email, message } = form;
-  const serviceID = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID!;
-  const templateID = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID!;
-  const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY!;
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -32,22 +29,27 @@ const Contact = () => {
     }
 
     setStatus("Sending...");
+    setIsSubmitting(true);
 
     try {
-      const emailjs = (await import("@emailjs/browser")).default;
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
 
-      await emailjs.send(
-        serviceID,
-        templateID,
-        { from_name: name, from_email: email, message },
-        publicKey
-      );
+      if (!response.ok) {
+        const result = await response.json().catch(() => null);
+        setStatus(result?.error ?? "Failed to send message.");
+        return;
+      }
 
       setStatus("Message sent successfully!");
-      setForm({ name: "", email: "", message: "" });
-    } catch (err) {
-      console.error(err);
+      setForm({ name: "", email: "", message: "", website: "" });
+    } catch {
       setStatus("Failed to send message.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -141,13 +143,27 @@ const Contact = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 30, scale: 0.98 }}
             transition={{ duration: 0.45, ease: "easeOut" }}
-            ref={formRef}
             onSubmit={handleSubmit}
             className="relative w-full max-w-lg mt-1 p-[2px] rounded-3xl neon-border"
           >
             {/* Inner Container */}
             <div className="relative z-10 p-8 rounded-3xl bg-black border border-white/10 shadow-2xl">
               <div className="flex flex-col gap-5">
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+                >
+                  <label htmlFor="website">Leave this field empty</label>
+                  <input
+                    id="website"
+                    type="text"
+                    name="website"
+                    value={form.website}
+                    onChange={handleChange}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
                 <input
                   type="text"
                   name="name"
@@ -185,8 +201,9 @@ const Contact = () => {
                     whileHover={{ scale: 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     type="submit"
+                    disabled={isSubmitting}
                     className="relative flex items-center justify-center flex-1 px-6 py-3 rounded-lg shadow-lg overflow-hidden
-                                bg-gradient-to-r from-blue-900 via-blue-800 to-blue-800"
+                                bg-gradient-to-r from-blue-900 via-blue-800 to-blue-800 disabled:cursor-wait disabled:opacity-60"
                   >
                     <motion.span
                       className="absolute inset-0 rounded-lg bg-gradient-to-r from-blue-900 via-blue-400 to-gray-800 opacity-50 mix-blend-screen"
