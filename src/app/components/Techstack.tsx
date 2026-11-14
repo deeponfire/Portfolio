@@ -5,11 +5,14 @@ import { motion } from "framer-motion";
 import {
   techStack,
   techStackCategories,
+  type TechStackCategory,
   type TechStackItem,
 } from "../data/techStack";
 
 export default function TechStack() {
-  const [selectedCategory, setSelectedCategory] = useState("Security Operations");
+  const [selectedCategory, setSelectedCategory] = useState<
+    TechStackCategory | "All"
+  >("All");
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
 
   const filteredTech =
@@ -52,19 +55,20 @@ export default function TechStack() {
         {/* Header */}
         <div className="text-center mb-10">
           <h2 className="text-4xl md:text-5xl font-grotesk bg-white bg-clip-text text-transparent uppercase tracking-wide">
-            Tech <span className="text-blue-400">Stack</span>
+            Technical <span className="text-blue-400">Expertise</span>
           </h2>
           <p className="text-gray-400 max-w-l mx-auto mt-4 text-base font-mono">
-            Building modern digital experiences with full-stack engineering and
-            security operations practices.
+            Languages, frameworks, platforms, tools, and security practices
+            used to build and operate software.
           </p>
         </div>
         {/* Category Filter */}
         <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {techStackCategories.map((category) => (
+          {(["All", ...techStackCategories] as const).map((category) => (
             <button
               key={category}
               onClick={() => setSelectedCategory(category)}
+              aria-pressed={selectedCategory === category}
               className={`px-5 py-2 rounded-full border transition-all duration-300 text-sm font-mono ${
                 selectedCategory === category
                   ? "bg-gradient-to-r from-transparent to-blue-950 text-white border-blue-400 scale-105 shadow-lg shadow-blue-500/10"
@@ -109,23 +113,25 @@ export default function TechStack() {
                 backgroundImage: `radial-gradient(circle 180px at var(--pointer-x, 50%) var(--pointer-y, 50%), color-mix(in srgb, ${tech.color} var(--pointer-glow-opacity, 0%), transparent), transparent 100%)`,
               }}
             >
-              <div className="flex justify-between items-center mb-3">
+              <div className="flex justify-between items-start gap-2 mb-3">
                 <h3 className="text-lg font-grotesk text-gray-100">
                   {tech.name}
                 </h3>
                 <span
-                  className="text-white text-xs px-3 py-1 rounded-full font-semibold"
+                  className="text-white text-xs px-3 py-1 rounded-full font-semibold whitespace-nowrap"
                   style={{ background: tech.color }}
                 >
-                  {tech.category}
+                  {tech.classification}
                 </span>
               </div>
               <p className="text-gray-400 text-sm font-mono leading-relaxed">
                 {tech.description}
               </p>
-              <p className="text-gray-500 italic text-xs mt-3">
-                {tech.experience} experience
-              </p>
+              {tech.experience && (
+                <p className="text-gray-500 italic text-xs mt-3">
+                  {tech.experience} experience
+                </p>
+              )}
             </motion.div>
           ))}
         </div>
