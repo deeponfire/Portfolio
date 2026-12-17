@@ -172,7 +172,7 @@ const Contact = () => {
                   onChange={handleChange}
                   maxLength={100}
                   required
-                  className="w-full px-4 py-3 font-alata rounded-lg bg-neutral-800/60 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-4 py-3 font-alata rounded-lg bg-neutral-800/60 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
                 />
                 <input
                   type="email"
@@ -182,7 +182,7 @@ const Contact = () => {
                   onChange={handleChange}
                   maxLength={254}
                   required
-                  className="w-full px-4 py-3 font-alata rounded-lg bg-neutral-800/60 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  className="w-full px-4 py-3 font-alata rounded-lg bg-neutral-800/60 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition"
                 />
                 <textarea
                   name="message"
@@ -192,7 +192,7 @@ const Contact = () => {
                   maxLength={5000}
                   required
                   rows={5}
-                  className="w-full px-4 py-3 font-alata rounded-lg bg-neutral-800/60 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition resize-none"
+                  className="w-full px-4 py-3 font-alata rounded-lg bg-neutral-800/60 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition resize-none"
                 />
 
                 <div className="flex gap-4 mt-2">
