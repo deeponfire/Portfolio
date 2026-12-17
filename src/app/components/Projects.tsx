@@ -11,7 +11,7 @@ type Project = {
   link: string;
   gradient?: string;
   bg?: string;
-  images: string[];
+  images?: string[];
   accent: string;
   stack: string[];
 };
@@ -37,23 +37,19 @@ const projects: Project[] = [
     stack: ["Next.js", "TypeScript","Express.js", "Websockets", "Supabase", ],
   },
   {
-    title: "Unified Ecommerce Platform",
+    title: "BreachSim - Kubernetes Security Lab",
     description:
-      "Unified platform for food ordering, grocery delivery, taxi and cab booking in a single workflow.",
-    link: "https://full-stack-app-gzj8.vercel.app",
+      "Reproducible Kubernetes security lab that validates RBAC and network controls using attack simulations, eBPF tracing, and JSON reports.",
+    link: "https://github.com/deeponfire/BreachSim",
     gradient: "from-zinc-900 via-slate-900 to-blue-900",
-    images: [
-      "/images/full-stack-app1.png",
-      "/images/full-stack-app2.png",
-      "/images/full-stack-app3.png",
-    ],
-    accent: "text-blue-200",
-    stack: ["Next.js", "TypeScript", "postgreSQL"],
+    images: [],
+    accent: "text-sky-200",
+    stack: ["Python", "Kubernetes", "Terraform", "eBPF"],
   },
 ];
 
 function getProjectHighlights(title: string) {
-  if (title.includes("Ecommerce")) return ["Multi-service workflow", "Role-based user flows", "Realtime order tracking"];
+  if (title.includes("BreachSim")) return ["RBAC control validation", "eBPF runtime evidence", "Reproducible Kind cluster"];
   if (title.includes("DevSync")) return ["Collaborative editing", "Session-based rooms", "Low-latency sync"];
   if (title.includes("ChainLabs")) return ["Immutable records", "Transparent publishing", "Research-first UX"];
   return ["Modern media UX", "Smart recommendation flow", "Scalable frontend architecture"];
@@ -201,6 +197,7 @@ function ProjectCard({
   onFocusActivate: () => void;
 }) {
   const [imgIndex, setImgIndex] = useState(0);
+  const projectImages = useMemo(() => project.images ?? [], [project.images]);
   const highlights = useMemo(() => getProjectHighlights(project.title), [project.title]);
   const contentVariants: Variants = {
     hidden: { opacity: 0 },
@@ -213,14 +210,17 @@ function ProjectCard({
   };
 
   useEffect(() => {
-    if (project.images.length <= 1) return;
+    if (projectImages.length <= 1) return;
     const interval = setInterval(() => {
-      setImgIndex((prev) => (prev + 1) % project.images.length);
+      setImgIndex((prev) => (prev + 1) % projectImages.length);
     }, 2800);
     return () => clearInterval(interval);
-  }, [project.images]);
+  }, [projectImages]);
 
-  const imageSrc = useMemo(() => project.images[imgIndex], [project.images, imgIndex]);
+  const imageSrc = useMemo(
+    () => projectImages[imgIndex],
+    [projectImages, imgIndex],
+  );
 
   return (
     <motion.a
@@ -316,28 +316,44 @@ function ProjectCard({
 
             <motion.div variants={itemVariants} className="relative w-[55%] h-full border-l border-white/10">
               <div className="absolute inset-2 rounded-lg overflow-hidden border border-white/10">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={imageSrc}
-                    initial={{ opacity: 0, scale: 1.06, filter: "blur(4px)" }}
-                    animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-                    exit={{ opacity: 0, scale: 1.02, filter: "blur(2px)" }}
-                    transition={{ duration: 0.52, ease: "easeInOut" }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={imageSrc}
-                      alt={`${project.title} preview`}
-                      fill
-                      className="object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-l from-black/10 via-black/35 to-black/75" />
-                  </motion.div>
-                </AnimatePresence>
+                {projectImages.length > 0 && imageSrc ? (
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={imageSrc}
+                      initial={{ opacity: 0, scale: 1.06, filter: "blur(4px)" }}
+                      animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, scale: 1.02, filter: "blur(2px)" }}
+                      transition={{ duration: 0.52, ease: "easeInOut" }}
+                      className="absolute inset-0"
+                    >
+                      <Image
+                        src={imageSrc}
+                        alt={`${project.title} preview`}
+                        fill
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-l from-black/10 via-black/35 to-black/75" />
+                    </motion.div>
+                  </AnimatePresence>
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(56,189,248,0.18),_transparent_55%),linear-gradient(135deg,_rgba(9,9,11,0.98),_rgba(15,23,42,0.96))]">
+                    <div className="w-[82%] rounded-xl border border-sky-400/20 bg-black/55 p-5 font-mono text-xs text-sky-100 shadow-2xl">
+                      <div className="mb-4 flex items-center gap-2 border-b border-white/10 pb-3">
+                        <span className="h-2 w-2 rounded-full bg-red-400" />
+                        <span className="h-2 w-2 rounded-full bg-amber-400" />
+                        <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                        <span className="ml-2 text-[10px] text-gray-400">breachsim/report.json</span>
+                      </div>
+                      <p><span className="text-sky-400">&quot;rbac&quot;</span>: <span className="text-emerald-400">&quot;PASS&quot;</span></p>
+                      <p className="mt-2"><span className="text-sky-400">&quot;network_policy&quot;</span>: <span className="text-emerald-400">&quot;PASS&quot;</span></p>
+                      <p className="mt-2"><span className="text-sky-400">&quot;runtime_evidence&quot;</span>: <span className="text-violet-300">&quot;eBPF&quot;</span></p>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="absolute left-5 bottom-5 flex items-center gap-1.5">
-                {project.images.map((_, idx) => (
+                {projectImages.map((_, idx) => (
                   <span
                     key={`${project.title}-dot-${idx}`}
                     className={`h-1.5 rounded-full transition-all duration-700 ${
